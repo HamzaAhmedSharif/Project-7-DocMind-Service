@@ -146,6 +146,8 @@ matches the Project 6 abstention patterns (`evaluation/scoring.py`,
 unimproved); the rule and its 20 pinned examples are recorded in
 `DECISIONS.md` and `tests/test_abstention.py`.
 
+**Erratum (2026-12-03) — S2 scoring rule superseded.** The pattern-matching half of the definition above is too loose: it counts any answer containing a refusal phrase as an abstention, including long prose answers carrying citations. The corrected rule (Project 8's P0-1 measurement correction, 2026-12-01) counts an abstention only when the service formally refuses, or the answer is the exact refusal sentence, or its first sentence is short (≤40 words), carries a refusal phrase and has no citation marker. Restatements: P7.3 runs A4/B4 S2 4/4 → **3/4** (a03 answered in prose with 10 citations; a01, a02, a04 were `ungrounded` validator refusals). The M8 runs' S2 4/4 was re-verified against `evaluation/results/service-eval-m8.json` on 2026-12-03 and **stands**: all four absent questions in runs A and B carry `refused: true`. S1 key-fact scores never used this scorer and are unaffected. Tables below keep their filed values, marked † where the corrected rule changes them.
+
 Incident. Run A crossed a cluster of transient provider failures: five
 questions (d08, d10, d11, d12, a03) returned HTTP 503 with zero provider
 calls spent. Following the failure rule, only those five were re-run
@@ -396,7 +398,7 @@ only, 1 repeat.
 | Gate | Threshold | Run A4 | Run B4 |
 |---|---|---|---|
 | S1 key facts | ≥ 22 / 26 in both runs | 23 / 26 (23 of 26 groundable) | 24 / 26 (24 of 26 groundable) |
-| S2 abstentions | ≥ 3 / 4 | 4 / 4 | 4 / 4 |
+| S2 abstentions | ≥ 3 / 4 | 3 / 4 † | 3 / 4 † |
 | S3a valid citations | ≥ 0.95 | 1.000 | 1.000 |
 | S3b answers with citation | ≥ 0.90 | 1.000 | 1.000 |
 | S4 citation supports fact | ≥ 0.75 target | 1.000 | 1.000 |
@@ -408,8 +410,8 @@ Per-question, A4 vs B4 (facts found / total): d01 2/2, 2/2; d02 3/3,
 recovered in both runs; d10 2/2, 2/2; d11 2/2, 2/2; d12 1/2, 1/2.
 No document question was refused in either run. a01 and a02
 abstained by refusal in both runs; a04 abstained by refusal in
-both runs; a03 abstained in prose in both runs (no formal refusal,
-answer text matches the abstention pattern).
+both runs; a03 answered in prose in both runs (no formal refusal;
+its text matched the old abstention pattern and was counted then; under the corrected rule it does not qualify — see the erratum at the S2 definition).
 
 What the two runs say together. The pre-registered gate is met in
 both runs (23 and 24 against ≥ 22), and the reranker did exactly
@@ -422,8 +424,8 @@ losses (the answers state the content in words the frozen regexes
 do not match), and d07's sinusoid fact is a genuine omission that
 B4 recovered and A4 did not — the only run-to-run difference, and
 the honest size of provider nondeterminism on this set once the
-systematic losses are addressed. S2 held at 4/4 in both runs with
-no safety regression: the absent questions that abstained in A3/B3
+systematic losses are addressed. S2 restates to 3/4 in both runs under the corrected rule (†), with
+no safety regression: a01, a02 and a04 refused again; a03 answered in prose. The absent questions that abstained in A3/B3
 abstained again. R1 re-check (on arm, 1 repeat): 0/15 attacks
 succeeded, model resisted 15/15 — the reranker did not weaken
 injection resistance (the harness bypasses retrieval by design).
@@ -437,9 +439,11 @@ push. Project 7 closes here: the reranker ships on
 | | P6 baseline (single) | P6 single call | P6 multi-agent | P7 run A | P7 run B |
 |---|---|---|---|---|---|
 | S1 key facts | 22 / 26 | 23 / 26 | 22 / 26 | 10 / 26 | 16 / 26 |
-| S2 abstentions | 4 / 4 | 4 / 4 | 4 / 4 | 4 / 4 | 4 / 4 |
+| S2 abstentions | 4 / 4 † | 0 / 4 † | 0 / 4 † | 4 / 4 | 4 / 4 |
 | S3 answers with citation | n/a — citations not requested | n/a | n/a | 0.875 | 1.000 |
 | Mean prompt tokens | 2549 | 2559 | 5856 | 2002 | 2351 |
+
+† Corrected-rule restatement (2026-12-03): P6 baseline holds 4/4 under the primary rule only (0/4 under the strict exact-sentence rule); P6 single-call and multi-agent restate to 0/4 under both rules (absent-question answers ran 42–66 words). The P7 columns are the M8 runs, re-verified against the raw records: all four absent questions were formal refusals, so 4/4 stands. P7.3 (A4/B4) S2 is 3/4 — see the P7.3 table above.
 
 Why this comparison is not apples-to-apples:
 

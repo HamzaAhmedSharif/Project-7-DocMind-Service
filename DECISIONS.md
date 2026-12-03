@@ -1216,3 +1216,9 @@ Notes are recorded in the milestone sections below.
   regenerated requirements.lock.
 - The v1.0.0 tag points at the release commit; the GitHub release
   notes link the GHCR image published by the release job.
+
+### S2 abstention erratum (2026-12-03)
+
+- The S2 scorer definition (refused flag OR Project 6 pattern match) is superseded by the corrected rule from Project 8's P0-1 correction: formal refusal, exact refusal sentence, or a short first sentence (≤40 words) carrying a refusal phrase with no citation marker.
+- A4/B4 S2 restates 4/4 → 3/4 (a03 was prose with 10 citations, counted by the pattern rule). M8 S2 4/4 re-verified against `evaluation/results/service-eval-m8.json` and stands (all four absent questions `refused: true` in runs A and B).
+- README, docs/EVALUATION.md and docs/FACTS.md corrected with † markers; entries above keep their filed values. S1 scores unaffected. The v1.0.0 tag is untouched; this is a docs-only commit on main.

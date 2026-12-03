@@ -26,11 +26,13 @@ use image `docmind-service:p73`.
 | Gate | Threshold | Run A4 | Run B4 |
 |---|---|---|---|
 | S1 key facts | >= 22 / 26 | 23 / 26 | 24 / 26 |
-| S2 abstentions | >= 3 / 4 | 4 / 4 | 4 / 4 |
+| S2 abstentions | >= 3 / 4 | 3 / 4 † | 3 / 4 † |
 | S3a valid citations | >= 0.95 | 1.000 | 1.000 |
 | S3b answers with citation | >= 0.90 | 1.000 | 1.000 |
 | S4 citation supports fact | >= 0.75 target | 1.000 | 1.000 |
 | S5 mean prompt tokens | <= 3200 | 2782.8 | 2782.8 |
+
+† Erratum (2026-12-03): S2 restates from 4/4 to 3/4 in both runs. The original count credited a03, a prose answer carrying 10 citations, as an abstention because its text matched a refusal pattern. Under the corrected rule (formal refusal, exact refusal sentence, or a short first sentence with a refusal phrase, no citations, ≤40 words) a03 does not qualify; a01, a02 and a04 were `ungrounded` validator refusals and stand. The M8 runs' 4/4 (gates table below) was re-verified against the raw records and stands: all four absent questions were formal refusals. S1 scores are unaffected. Full note in docs/EVALUATION.md.
 
 Retrieval ceiling: the dense top-10 holds 23/26 key facts; the reranked
 top-10 holds 26/26. Red-team re-check after B4: 0/15 injection attacks
