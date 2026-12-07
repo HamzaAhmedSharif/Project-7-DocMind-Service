@@ -1,0 +1,113 @@
+{
+  "label": "p73-local",
+  "stage": "retrieval",
+  "generated_at": "2026-11-13T11:12:48.358904+00:00",
+  "corpus": {
+    "id": "attention",
+    "title": "Attention Is All You Need",
+    "url": "https://arxiv.org/pdf/1706.03762v7",
+    "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+    "license": "arXiv.org perpetual, non-exclusive license to distribute",
+    "redistribute": false,
+    "pages": 15,
+    "source_note": "matches the Project 6 copy"
+  },
+  "n_chunks": 49,
+  "top_k": 10,
+  "prepare_seconds": 1.1070024000364356,
+  "ingest_seconds": 19.69456769997487,
+  "e1": {
+    "min_cosine": 0.9999998807907104,
+    "mean_cosine": 1.0,
+    "chunk_min_cosine": 0.9999998807907104,
+    "question_min_cosine": 0.9999998807907104
+  },
+  "e2": {
+    "mean_top10_overlap": 1.0,
+    "per_question": {
+      "d01": 1.0,
+      "d02": 1.0,
+      "d03": 1.0,
+      "d04": 1.0,
+      "d05": 1.0,
+      "d06": 1.0,
+      "d07": 1.0,
+      "d08": 1.0,
+      "d09": 1.0,
+      "d10": 1.0,
+      "d11": 1.0,
+      "d12": 1.0,
+      "w01": 1.0,
+      "w02": 1.0,
+      "w03": 1.0,
+      "w04": 1.0,
+      "a01": 1.0,
+      "a02": 1.0,
+      "a03": 1.0,
+      "a04": 1.0
+    }
+  },
+  "e2_reranked": {
+    "mean_top10_overlap": 0.6849999999999999,
+    "per_question": {
+      "d01": 0.6,
+      "d02": 0.7,
+      "d03": 0.7,
+      "d04": 0.8,
+      "d05": 0.6,
+      "d06": 0.6,
+      "d07": 0.6,
+      "d08": 0.8,
+      "d09": 0.6,
+      "d10": 0.9,
+      "d11": 0.7,
+      "d12": 0.5,
+      "w01": 0.7,
+      "w02": 0.7,
+      "w03": 0.4,
+      "w04": 0.8,
+      "a01": 0.8,
+      "a02": 0.8,
+      "a03": 0.7,
+      "a04": 0.7
+    }
+  },
+  "e3": {
+    "found": 26,
+    "total": 26,
+    "missed": []
+  },
+  "e3_context": "reranked",
+  "reranker": {
+    "enabled": true,
+    "model": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "candidates": 25
+  },
+  "latency": {
+    "samples": 100,
+    "p50_seconds": 0.03819084996939637,
+    "p95_seconds": 0.06683086498524062
+  },
+  "latency_reranked": {
+    "samples": 100,
+    "p50_seconds": 5.397676500026137,
+    "p95_seconds": 5.992538769979729
+  },
+  "metadata": {
+    "python": "3.12.14",
+    "fastembed": "0.9.1",
+    "onnxruntime": "1.31.1",
+    "pypdf": "6.21.4",
+    "psycopg": "3.3.7",
+    "pgvector": "0.8.7",
+    "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+    "git_commit": "91787750e7cccf027e4c2f47fc1e81b5e29325f3",
+    "chunks_table_bytes": 4333568
+  },
+  "metrics": {
+    "e1_min_cosine": 0.9999998807907104,
+    "e1_mean_cosine": 1.0,
+    "e2_mean_top10_overlap": 1.0,
+    "e3_key_facts_found": 26
+  }
+}

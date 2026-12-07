@@ -20,3 +20,9 @@ mem.txt
 evaluation/corpus/
 # P7.3 reranker model files (fetched by scripts/fetch_reranker.py; never committed).
 models/
+
+# local tooling/generated (organisation 2026-12-07)
+.coverage
+.opencode/
+graphify-out/
+reports/heldout-pdfs/
